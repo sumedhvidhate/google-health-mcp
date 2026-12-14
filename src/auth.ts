@@ -19,6 +19,7 @@ const SCOPES = {
   ecg: "ecg.readonly",
   irn: "irn.readonly",
   location: "location.readonly",
+  nutrition: "nutrition.readonly",
 } as const;
 
 type ScopeName = keyof typeof SCOPES;
