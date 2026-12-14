@@ -1,4 +1,4 @@
-export type ScopeGroup = "activity" | "metrics" | "sleep" | "ecg" | "irn";
+export type ScopeGroup = "activity" | "metrics" | "sleep" | "ecg" | "irn" | "nutrition";
 
 /**
  * How a data type is filtered by time in `dataPoints.list`, per the filter
@@ -50,6 +50,8 @@ export const DATA_TYPES = {
   "heart-rate-variability": { label: "Heart rate variability samples", scope: "metrics", time: "sample", ...LIST_ONLY },
   height: { label: "Height", scope: "metrics", time: "sample", ...LIST_ONLY },
   "irregular-rhythm-notification": { label: "Irregular rhythm notifications", scope: "irn", time: "session", ...LIST_ONLY },
+  "nutrition-log": { label: "Food logs", scope: "nutrition", time: "session", ...BOTH },
+  "hydration-log": { label: "Water logs", scope: "nutrition", time: "session", ...BOTH },
   "oxygen-saturation": { label: "SpO2 samples", scope: "metrics", time: "sample", ...LIST_ONLY },
   "respiratory-rate-sleep-summary": { label: "Respiratory rate during sleep", scope: "metrics", time: "sample", ...LIST_ONLY },
   "run-vo2-max": { label: "Run VO2 max", scope: "activity", time: "sample", ...BOTH },
