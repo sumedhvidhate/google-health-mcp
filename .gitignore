@@ -4,6 +4,7 @@ dist/
 credentials.json
 client_secret*.json
 token.json
+dashboard/config.json
 *.tmp
 .DS_Store
 .vercel/

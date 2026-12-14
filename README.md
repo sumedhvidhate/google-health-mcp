@@ -4,11 +4,19 @@
 
 Ask Claude, ChatGPT or Grok about your Fitbit or Pixel Watch data: "How did I sleep?", "Steps this month?", "Map my last run". A private, read-only [MCP](https://modelcontextprotocol.io) server for the Google Health API that runs free on your own Vercel account. It can only read your data, never change it.
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fgokulkrishh%2Fgoogle-health-mcp&project-name=google-health-mcp&repository-name=google-health-mcp&env=MCP_HTTP_TOKEN&envDescription=A%20random%20password%20of%2032%2B%20characters%20that%20your%20AI%20apps%20use%20to%20reach%20your%20data.%20Save%20it%20in%20your%20password%20manager.&envLink=https%3A%2F%2Fgithub.com%2Fgokulkrishh%2Fgoogle-health-mcp%231-deploy&stores=%5B%7B%22type%22%3A%22blob%22%2C%22access%22%3A%22private%22%7D%5D)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fsumedhvidhate%2Fgoogle-health-mcp&project-name=google-health-mcp&repository-name=google-health-mcp&env=MCP_HTTP_TOKEN&envDescription=A%20random%20password%20of%2032%2B%20characters%20that%20your%20AI%20apps%20use%20to%20reach%20your%20data.%20Save%20it%20in%20your%20password%20manager.&envLink=https%3A%2F%2Fgithub.com%2Fgokulkrishh%2Fgoogle-health-mcp%231-deploy&stores=%5B%7B%22type%22%3A%22blob%22%2C%22access%22%3A%22private%22%7D%5D)
 
 ## Setup
 
 You need a Fitbit or Pixel Watch synced to the Fitbit / Google Health app, plus free Vercel and GitHub accounts. It takes about 10 minutes.
+
+### Quick way: guided setup
+
+1. Download this repo (**Code → Download ZIP**) and unzip it.
+2. Double-click `setup.bat` (Windows), or run `node setup.mjs`. Needs [Node.js](https://nodejs.org) 18+.
+3. Follow the prompts. It creates the Vercel project, storage and access token, sends your keys to Vercel and deploys. You still create the Google sign-in in your browser; it opens each page and tells you what to click.
+
+Prefer to do it by hand? Follow the steps below.
 
 ### 1. Deploy
 
@@ -35,6 +43,17 @@ Add your server address, `https://YOUR-APP.vercel.app/mcp`, as a connector and c
 
 Apps without sign-in support can still send the token directly: header `Authorization: Bearer YOUR_TOKEN`, or the URL `https://YOUR-APP.vercel.app/mcp?key=YOUR_TOKEN` (the parameter is `key`). Your app's home page shows all of this with your address filled in.
 
+## Local dashboard (optional)
+
+Calories eaten and burned, steps, sleep and resting heart rate for the last 14 days, on your own computer.
+
+1. Finish the setup above.
+2. Download this repo (**Code → Download ZIP**) and unzip it.
+3. Open the `dashboard` folder and double-click `start-dashboard.bat` (Windows), or run `node dashboard.mjs`.
+4. Enter your app address and `MCP_HTTP_TOKEN` once.
+
+Needs [Node.js](https://nodejs.org) 18 or later. Your token is saved in plain text in `dashboard/config.json`, so do not share that file.
+
 ## What it can read
 
 | Tool | Answers |
@@ -48,7 +67,7 @@ Apps without sign-in support can still send the token directly: header `Authoriz
 | `list_paired_devices` | Devices, battery and last sync |
 | `list_data_types` | Every readable data type |
 
-Food and water logs are not available: the Google Health API has no read permission for them yet.
+Food and water logs need the `nutrition` permission (included by default).
 
 ## Skill: better answers (optional)
 
@@ -103,7 +122,7 @@ To disconnect Google, remove the app at <https://myaccount.google.com/connection
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Required. Your Google OAuth web client. |
 | Blob store | Required on Vercel. Created by the Deploy button; keeps your Google sign-in. |
 | `PUBLIC_BASE_URL` | Only for custom domains: your public `https://` address. |
-| `GOOGLE_HEALTH_SCOPES` | Scopes to request. Default `activity,metrics,sleep,profile,settings,location,ecg`; add `irn` for irregular rhythm alerts. |
+| `GOOGLE_HEALTH_SCOPES` | Scopes to request. Default `activity,metrics,sleep,profile,settings,location,ecg,nutrition`; add `irn` for irregular rhythm alerts. |
 | `GOOGLE_REFRESH_TOKEN` | Use a refresh token from elsewhere instead of signing in at `/auth`. |
 | `ROUTE_PRIVACY_METERS` | GPS points this close to a workout's start or finish are never sent to the AI. Default `500`; `0` turns it off. |
 

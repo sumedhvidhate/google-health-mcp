@@ -1,0 +1,10 @@
+node_modules
+dist
+.env*
+.git
+dashboard
+credentials.json
+client_secret*.json
+token.json
+*.bat
+setup.mjs
