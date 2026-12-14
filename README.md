@@ -12,8 +12,10 @@ You need a Fitbit or Pixel Watch synced to the Fitbit / Google Health app, plus 
 
 ### Quick way: guided setup
 
+Full step-by-step guide with checks and fixes: **[SETUP.md](SETUP.md)**.
+
 1. Download this repo (**Code → Download ZIP**) and unzip it.
-2. Double-click `setup.bat` (Windows), or run `node setup.mjs`. Needs [Node.js](https://nodejs.org) 18+.
+2. Double-click `setup.bat` (Windows), or run `node setup.mjs`. Needs [Node.js](https://nodejs.org) 20+.
 3. Follow the prompts. It creates the Vercel project, storage and access token, sends your keys to Vercel and deploys. You still create the Google sign-in in your browser; it opens each page and tells you what to click.
 
 Prefer to do it by hand? Follow the steps below.
@@ -52,7 +54,7 @@ Calories eaten and burned, steps, sleep and resting heart rate for the last 14 d
 3. Open the `dashboard` folder and double-click `start-dashboard.bat` (Windows), or run `node dashboard.mjs`.
 4. Enter your app address and `MCP_HTTP_TOKEN` once.
 
-Needs [Node.js](https://nodejs.org) 18 or later. Your token is saved in plain text in `dashboard/config.json`, so do not share that file.
+Needs [Node.js](https://nodejs.org) 20 or later. Your token is saved in plain text in `dashboard/config.json`, so do not share that file.
 
 ## What it can read
 
