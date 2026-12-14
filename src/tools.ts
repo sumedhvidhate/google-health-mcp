@@ -100,7 +100,7 @@ export function createServer(client = new HealthClient()): McpServer {
     async ({ date }) =>
       run(async () => {
         const day = date ?? (await today(client));
-        const rollups = ["steps", "distance", "total-calories", "active-zone-minutes", "active-minutes", "floors"] as const;
+        const rollups = ["steps", "distance", "total-calories", "active-zone-minutes", "active-minutes", "floors", "nutrition-log", "hydration-log"] as const;
         const lists = ["daily-resting-heart-rate", "daily-heart-rate-variability", "sleep", "exercise"] as const;
         const jobs: [string, Promise<unknown>][] = [
           ...rollups.map((id): [string, Promise<unknown>] => [id, client.dailyRollUp(id, buildDailyRollUpBody(id, day, day)).then((r) => r.rollupDataPoints ?? [])]),
