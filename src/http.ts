@@ -54,6 +54,7 @@ const SCOPE_LABELS: Record<string, string> = {
   "location.readonly": "GPS routes",
   "ecg.readonly": "ECG",
   "irn.readonly": "Irregular rhythm alerts",
+  "nutrition.readonly": "Food & water",
 };
 
 const SIGN_IN_FORM = `<p>Connect this server to the Google account your Fitbit syncs with. You only need to do this once.</p>
